@@ -51,3 +51,8 @@ yarn-error.log*
 *.jpeg
 *.jpg
 .gstack/
+
+# iCloud: keep heavy dirs out of sync (dir.nosync + symlink)
+*.nosync
+backend/venv
+frontend/node_modules

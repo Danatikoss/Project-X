@@ -1,1 +1,0 @@
-/Users/danatikoss/Desktop/SLIDEX/.claude/skills/gstack/canary/SKILL.md

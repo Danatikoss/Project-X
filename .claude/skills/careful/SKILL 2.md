@@ -1,1 +1,0 @@
-/Users/danatikoss/Desktop/SLIDEX/.claude/skills/gstack/careful/SKILL.md
