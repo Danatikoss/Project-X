@@ -175,6 +175,7 @@ async def serve_media(file_path: str, request: Request):
 
 
 @app.get("/health")
+@app.get("/api/health")  # reachable through nginx's /api/ proxy
 def health():
     return {"status": "ok", "service": "slidex"}
 

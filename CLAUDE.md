@@ -41,3 +41,17 @@ Key routing rules:
 - Architecture review → invoke plan-eng-review
 - Save progress, checkpoint, resume → invoke checkpoint
 - Code quality, health check → invoke health
+
+## Deploy Configuration (configured by /setup-deploy)
+- Platform: Hetzner CPX22 (custom Docker Compose)
+- Production URL: https://slidex-ai.com
+- Server: root@91.99.196.6
+- Deploy workflow: SSH → git pull → docker compose build → docker compose up -d
+- Deploy status command: ssh root@91.99.196.6 "docker compose -f /srv/slidex/docker-compose.yml ps"
+- Project type: web app (FastAPI backend + React frontend)
+- Post-deploy health check: https://slidex-ai.com/api/health
+
+### Custom deploy hooks
+- Pre-merge: none
+- Deploy trigger: ssh root@91.99.196.6 "cd /srv/slidex && git pull origin master && docker compose build backend frontend && docker compose up -d backend frontend"
+- Health check: https://slidex-ai.com/api/health

@@ -24,7 +24,8 @@ services:
     restart: unless-stopped
     env_file: .env.production
     volumes:
-      - app_data:/app/data      # uploads, thumbnails, exports
+      - app_data:/app/data
+      - /srv/slidex/backend/data/icons:/app/data/icons:ro
       - /var/log/fail2ban.log:/var/log/fail2ban.log:ro
     depends_on:
       db:
@@ -51,13 +52,16 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - certbot_www:/var/www/certbot:ro
       - certbot_conf:/etc/letsencrypt:ro
+    # Reload every 6h so certificates renewed by certbot are picked up
+    command: /bin/sh -c "while :; do sleep 6h & wait $${!}; nginx -s reload; done & exec nginx -g 'daemon off;'"
     depends_on:
       - backend
       - frontend
 
-  # ── Certbot (runs once to get/renew SSL cert) ────────────────────────────
+  # ── Certbot (renews SSL cert every 12h) ──────────────────────────────────
   certbot:
     image: certbot/certbot
+    restart: unless-stopped
     volumes:
       - certbot_www:/var/www/certbot
       - certbot_conf:/etc/letsencrypt
